@@ -9,4 +9,4 @@ python-dotenv
 openpyxl
 psycopg[binary]
 passlib[bcrypt]
-
+plotly
