@@ -10,3 +10,4 @@ openpyxl
 psycopg[binary]
 passlib[bcrypt]
 plotly
+reportlab
