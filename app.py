@@ -157,36 +157,38 @@ st.markdown("""
     box-sizing: border-box;
 }
 
-/* Mobile Responsive Design */
+/* Keep desktop-style horizontal layout on mobile */
 @media screen and (max-width: 768px) {
 
     .block-container {
-        padding: 1rem 0.8rem !important;
         max-width: 100% !important;
+        padding: 0.5rem !important;
+    }
+
+    [data-testid="stHorizontalBlock"] {
+        flex-wrap: nowrap !important;
+        flex-direction: row !important;
+        gap: 0.5rem !important;
+    }
+
+    [data-testid="column"] {
+        min-width: 0 !important;
+        width: auto !important;
+        flex: 1 1 0% !important;
+    }
+
+    .login-container {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
     }
 
     h1 {
-        font-size: 1.6rem !important;
-    }
-
-    h2 {
         font-size: 1.3rem !important;
     }
 
-    h3 {
-        font-size: 1.1rem !important;
-    }
-
-    [data-testid="stMetric"] {
-        padding: 0.7rem !important;
-    }
-
-    [data-testid="stDataFrame"] {
-        overflow-x: auto !important;
-    }
-
     button {
-        max-width: 100%;
+        white-space: normal !important;
     }
 }
 
