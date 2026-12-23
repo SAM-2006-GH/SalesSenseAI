@@ -157,41 +157,6 @@ st.markdown("""
     box-sizing: border-box;
 }
 
-/* Keep desktop-style horizontal layout on mobile */
-@media screen and (max-width: 768px) {
-
-    .block-container {
-        max-width: 100% !important;
-        padding: 0.5rem !important;
-    }
-
-    [data-testid="stHorizontalBlock"] {
-        flex-wrap: nowrap !important;
-        flex-direction: row !important;
-        gap: 0.5rem !important;
-    }
-
-    [data-testid="column"] {
-        min-width: 0 !important;
-        width: auto !important;
-        flex: 1 1 0% !important;
-    }
-
-    .login-container {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-    }
-
-    h1 {
-        font-size: 1.3rem !important;
-    }
-
-    button {
-        white-space: normal !important;
-    }
-}
-
 </style>
 """, unsafe_allow_html=True)
 
