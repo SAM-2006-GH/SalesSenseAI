@@ -2,12 +2,14 @@
 import streamlit as st
 import base64
 from pathlib import Path
-
+from database.connection import engine
+from database.models import Base
 from auth.authentication import register_user, login_user
 from admin.dashboard import show_admin_dashboard
 from dashboard.user_dashboard import show_user_dashboard
 
-
+# Create database tables if they do not exist
+Base.metadata.create_all(bind=engine)
 # =====================================
 # PAGE CONFIGURATION
 # =====================================
