@@ -157,6 +157,49 @@ st.markdown("""
     box-sizing: border-box;
 }
 
+/* Mobile Responsive Design */
+@media screen and (max-width: 768px) {
+
+    .block-container {
+        padding: 1rem 0.8rem !important;
+        max-width: 100% !important;
+    }
+
+    h1 {
+        font-size: 1.6rem !important;
+    }
+
+    h2 {
+        font-size: 1.3rem !important;
+    }
+
+    h3 {
+        font-size: 1.1rem !important;
+    }
+
+    [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap !important;
+        gap: 0.8rem !important;
+    }
+
+    [data-testid="column"] {
+        min-width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 0.7rem !important;
+    }
+
+    [data-testid="stDataFrame"] {
+        overflow-x: auto !important;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
