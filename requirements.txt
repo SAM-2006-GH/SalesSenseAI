@@ -1,0 +1,9 @@
+
+streamlit
+pandas
+scikit-learn
+matplotlib
+SQLAlchemy
+psycopg2-binary
+python-dotenv
+openpyxl
