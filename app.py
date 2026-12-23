@@ -2,6 +2,7 @@
 import streamlit as st
 import base64
 from pathlib import Path
+
 from auth.authentication import register_user, login_user
 from admin.dashboard import show_admin_dashboard
 from dashboard.user_dashboard import show_user_dashboard
@@ -25,6 +26,7 @@ st.markdown("""
 }
 </style>
 """, unsafe_allow_html=True)
+
 
 # =====================================
 # PROFESSIONAL LOGIN PAGE CSS
@@ -198,43 +200,56 @@ def handle_login(email, password, expected_role):
     st.rerun()
 
 
-
 # =====================================
 # LOGIN SCREEN
 # =====================================
 
 if not st.session_state.logged_in:
 
+    # Correct path for both local PC and Streamlit Cloud
     BASE_DIR = Path(__file__).resolve().parent
     LOGO_PATH = BASE_DIR / "assets" / "logo.png"
 
     left, right = st.columns([1, 1], gap="large")
-   
-   
+
     # =====================================
     # LEFT BRANDING PANEL
     # =====================================
 
-   
     with left:
 
-        import base64
+        if LOGO_PATH.is_file():
 
-        logo_path = r"C:\Users\A\Downloads\logo.png"
+            with open(LOGO_PATH, "rb") as logo_file:
+                logo_base64 = base64.b64encode(
+                    logo_file.read()
+                ).decode("utf-8")
 
-        with open(logo_path, "rb") as logo_file:
-            logo_base64 = base64.b64encode(
-                logo_file.read()
-            ).decode()
+            logo_html = f"""
+                <img
+                    src="data:image/png;base64,{logo_base64}"
+                    style="width:190px; height:auto; object-fit:contain;"
+                >
+            """
+
+        else:
+
+            logo_html = """
+                <div style="
+                    color:#18C5BD;
+                    font-size:28px;
+                    font-weight:800;
+                    margin-bottom:10px;
+                ">
+                    📊 SalesSense AI
+                </div>
+            """
 
         st.html(f"""
         <div class="brand-panel">
 
             <div style="margin-bottom:35px;">
-                <img
-                    src="data:image/png;base64,{logo_base64}"
-                    style="width:190px; height:auto; object-fit:contain;"
-                >
+                {logo_html}
             </div>
 
             <h2 style="color:white; font-size:38px;">
@@ -265,9 +280,9 @@ if not st.session_state.logged_in:
         </div>
         """)
 
-    # =================================
+    # =====================================
     # RIGHT LOGIN CARD
-    # =================================
+    # =====================================
 
     with right:
 
@@ -389,6 +404,7 @@ if not st.session_state.logged_in:
             st.divider()
 
             st.caption("🔒 Secure access | SalesSense AI")
+
 
 # =====================================
 # DASHBOARD REDIRECTION
