@@ -177,16 +177,6 @@ st.markdown("""
         font-size: 1.1rem !important;
     }
 
-    [data-testid="stHorizontalBlock"] {
-        flex-wrap: wrap !important;
-        gap: 0.8rem !important;
-    }
-
-    [data-testid="column"] {
-        min-width: 100% !important;
-        flex: 1 1 100% !important;
-    }
-
     [data-testid="stMetric"] {
         padding: 0.7rem !important;
     }
