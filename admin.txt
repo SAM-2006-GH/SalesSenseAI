@@ -1,0 +1,194 @@
+admin
+
+username: admin2006
+gmail: admin2006@gmail.com
+password:admin2006
+
+
+user
+
+username:sam
+password:12345678
+gmail: sam@gmail.com
+
+
+
+app.py
+
+
+import streamlit as st
+
+from auth.authentication import register_user, login_user
+from admin.dashboard import show_admin_dashboard
+from dashboard.user_dashboard import show_user_dashboard
+
+
+# =====================================
+# PAGE CONFIGURATION
+# =====================================
+
+st.set_page_config(
+    page_title="SalesSense AI",
+    page_icon="📊",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+
+# =====================================
+# SESSION MANAGEMENT
+# =====================================
+
+if "logged_in" not in st.session_state:
+    st.session_state.logged_in = False
+
+if "user" not in st.session_state:
+    st.session_state.user = None
+
+
+# =====================================
+# LOGIN AND REGISTRATION
+# =====================================
+
+if not st.session_state.logged_in:
+
+    st.title("📊 SalesSense AI")
+    st.caption("Smart Sales Analytics & Prediction Platform")
+
+    st.divider()
+
+    login_tab, register_tab = st.tabs(
+        ["Login", "Register"]
+    )
+
+    # LOGIN
+    with login_tab:
+
+        st.subheader("Login to your account")
+
+        email = st.text_input(
+            "Email",
+            key="login_email"
+        )
+
+        password = st.text_input(
+            "Password",
+            type="password",
+            key="login_password"
+        )
+
+        if st.button(
+            "Login",
+            use_container_width=True,
+            key="main_login_button"
+        ):
+
+            if not email.strip() or not password:
+                st.warning("Please enter email and password.")
+
+            else:
+
+                user = login_user(email.strip(), password)
+
+                if user:
+
+                    st.session_state.logged_in = True
+                    st.session_state.user = user
+
+                    st.rerun()
+
+                else:
+                    st.error("Invalid email or password.")
+
+    # REGISTRATION
+    with register_tab:
+
+        st.subheader("Create a new account")
+
+        name = st.text_input(
+            "Full Name",
+            key="reg_name"
+        )
+
+        email = st.text_input(
+            "Email",
+            key="reg_email"
+        )
+
+        password = st.text_input(
+            "Password",
+            type="password",
+            key="reg_password"
+        )
+
+        if st.button(
+            "Register",
+            use_container_width=True,
+            key="main_register_button"
+        ):
+
+            if not name.strip() or not email.strip() or not password:
+                st.warning("Please fill in all fields.")
+
+            elif len(password) < 8:
+                st.warning(
+                    "Password must contain at least 8 characters."
+                )
+
+            else:
+
+                success, message = register_user(
+                    name.strip(),
+                    email.strip(),
+                    password
+                )
+
+                if success:
+                    st.success(message)
+
+                else:
+                    st.error(message)
+
+
+# =====================================
+# DASHBOARD MODULE
+# =====================================
+
+else:
+
+    user = st.session_state.user
+
+    if not user:
+
+        st.error("Session expired. Please login again.")
+
+        st.session_state.logged_in = False
+        st.session_state.user = None
+
+        st.rerun()
+
+    else:
+
+        role = str(user.get("role", "")).strip().lower()
+
+        # ADMIN DASHBOARD
+        if role == "admin":
+
+            show_admin_dashboard(user)
+
+        # USER DASHBOARD
+        elif role == "user":
+
+            show_user_dashboard(user)
+
+        # UNKNOWN ROLE
+        else:
+
+            st.error(
+                f"Unknown account role: {role}"
+            )
+
+            st.write("User information:", user)
+
+
+

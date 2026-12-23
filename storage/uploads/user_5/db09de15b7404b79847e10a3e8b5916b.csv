@@ -1,0 +1,10 @@
+KPI,Value
+Dataset,sample_sales.csv
+Date range,01 Jan 2025 to 30 Dec 2026
+Total revenue,"21,541,700.00"
+Total orders,600
+Total quantity,"1,785"
+Average order value,"35,902.83"
+Profit,"6,462,510.00"
+Profit margin,30.0%
+Growth (last month),3.8%
